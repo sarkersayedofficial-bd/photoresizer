@@ -1936,14 +1936,16 @@
         window.matchMedia('(display-mode: standalone)').matches ||
         window.navigator.standalone === true;
 
-    if (isInstalled || localStorage.getItem('installNoticeDismissed')) {
-        return;
+    if (isInstalled || localStorage.getItem('photoResizerInstallNoticeShown')) {
+    return;
     }
 
     function showNotice() {
-        notice.classList.add('show');
-    }
+    if (localStorage.getItem('photoResizerInstallNoticeShown')) return;
 
+    localStorage.setItem('photoResizerInstallNoticeShown', 'yes');
+    notice.classList.add('show');
+    }
     function hideNotice() {
         notice.classList.remove('show');
     }
@@ -1974,10 +1976,7 @@
         hideNotice();
     });
 
-    closeBtn.addEventListener('click', function () {
-        localStorage.setItem('installNoticeDismissed', 'yes');
-        hideNotice();
-    });
+    closeBtn.addEventListener('click', hideNotice);
 
     window.addEventListener('appinstalled', hideNotice);
 })();
