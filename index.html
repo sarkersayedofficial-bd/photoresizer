@@ -704,7 +704,67 @@
     }
     .splash-loading:after {width:100%}
 }
-
+/* PWA Install Notice */
+#installNotice {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%) translateY(20px);
+    width: min(510px, calc(100% - 24px));
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    background: rgba(255,255,255,.97);
+    border: 1px solid #dce5ff;
+    border-radius: 17px;
+    box-shadow: 0 12px 38px rgba(30,55,120,.18);
+    z-index: 9990;
+    font-family: inherit;
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s ease;
+}
+#installNotice.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+.install-info {flex:1;min-width:0;}
+.install-info strong {
+    display:block;
+    color:#172b62;
+    font-size:13px;
+    font-weight:800;
+}
+.install-info span {
+    display:block;
+    color:#68758e;
+    font-size:11px;
+    margin-top:3px;
+}
+#installAppBtn {
+    border:0;
+    border-radius:10px;
+    padding:10px 15px;
+    background:linear-gradient(135deg,#4269ed,#2447bb);
+    color:white;
+    font-size:12px;
+    font-weight:800;
+    white-space:nowrap;
+    cursor:pointer;
+}
+#closeInstallNotice {
+    border:0;
+    background:transparent;
+    color:#8490a5;
+    font-size:20px;
+    cursor:pointer;
+    padding:2px 4px;
+}
+@media(prefers-reduced-motion:reduce) {
+    #installNotice {transition:none;}
+    }
 </style>
     
     <meta name="theme-color" content="#3157d5">
@@ -736,7 +796,14 @@
     <div class="splash-caption">Preparing your workspace</div>
   </div>
 </div>
-
+<div id="installNotice" role="status">
+    <div class="install-info">
+        <strong>Now you can install Photo Resizer!</strong>
+        <span>Install it once and use it offline.</span>
+    </div>
+    <button id="installAppBtn" type="button">Install</button>
+    <button id="closeInstallNotice" type="button" aria-label="Dismiss">&times;</button>
+        </div>
     <main class="page">
         <header class="top"><span class="eyebrow">✦ Simple · Private · Free</span>
             <h1>Photo Resizer by Sayed</h1>
@@ -1855,5 +1922,65 @@
     }
 })();
 </script>
+    <script>
+(function () {
+    const notice = document.getElementById('installNotice');
+    const installBtn = document.getElementById('installAppBtn');
+    const closeBtn = document.getElementById('closeInstallNotice');
+
+    if (!notice || !installBtn) return;
+
+    let installPrompt = null;
+
+    const isInstalled = () =>
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+
+    if (isInstalled || localStorage.getItem('installNoticeDismissed')) {
+        return;
+    }
+
+    function showNotice() {
+        notice.classList.add('show');
+    }
+
+    function hideNotice() {
+        notice.classList.remove('show');
+    }
+
+    window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+        installPrompt = event;
+        installBtn.textContent = 'Install';
+        showNotice();
+    });
+
+    // Show a gentle install reminder even before the browser prompt is ready.
+    setTimeout(showNotice, 1800);
+
+    installBtn.addEventListener('click', async function () {
+        if (!installPrompt) {
+            alert(
+                'To install Photo Resizer:\n\n' +
+                'Android: Open browser menu (⋮) and tap Install app or Add to Home screen.\n\n' +
+                'iPhone: Tap Share and choose Add to Home Screen.'
+            );
+            return;
+        }
+
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        hideNotice();
+    });
+
+    closeBtn.addEventListener('click', function () {
+        localStorage.setItem('installNoticeDismissed', 'yes');
+        hideNotice();
+    });
+
+    window.addEventListener('appinstalled', hideNotice);
+})();
+    </script>
 </body>
 </html>
