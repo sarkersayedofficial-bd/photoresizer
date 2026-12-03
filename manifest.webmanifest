@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Photo Resizer - Photo & Signature",
+  "short_name": "Photo Resizer",
+  "description": "Resize photos and signatures quickly and privately.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8faff",
+  "theme_color": "#3157d5",
+  "icons": [
+    {
+      "src": "/photo-resizer-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
