@@ -53,42 +53,102 @@
             margin: auto;
             padding: 34px 18px 22px
         }
-/* Permanent Top Actions */
+
+/* Header Hamburger Menu */
 .top-actions {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 22px;
+    justify-content: flex-end;
+    position: relative;
+    margin-bottom: 12px;
+    z-index: 100;
 }
 
-.top-action-btn {
-    flex: 1;
-    min-width: 0;
-    text-align: center;
-    text-decoration: none;
-    white-space: nowrap;
-    border: 1px solid #dbe4ff;
-    background: #fff;
-    color: #3157d5;
-    border-radius: 12px;
-    padding: 11px 8px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 750;
+.more-menu-btn {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--ink);
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(25,42,83,.07);
+    transition: .2s ease;
 }
 
-.top-action-btn.primary {
-    background: linear-gradient(135deg,#3157d5,#213fa9);
-    color: #fff;
-    border: none;
+.more-menu-btn:hover {
+    background: var(--soft);
+    border-color: #cbd5e8;
 }
 
-.top-action-btn:disabled {
-    cursor: default;
-    opacity: .65;
+.more-menu-btn svg {
+    width: 21px;
+    height: 21px;
+}
+
+.more-menu {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 220px;
+    padding: 7px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: 0 14px 38px rgba(25,42,83,.15);
+    animation: menuIn .16s ease;
+}
+
+.more-menu.show {
+    display: block;
+}
+
+@keyframes menuIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.more-menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 11px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    text-align: left;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+.more-menu-item:hover {
+    background: var(--soft);
+}
+
+.more-menu-item svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--brand);
+}
+
+.more-menu-divider {
+    height: 1px;
+    background: var(--line);
+    margin: 5px 4px;
 }
 
 /* Guide and Bug Report Modals */
@@ -148,7 +208,7 @@
     padding: 12px;
     border: 0;
     border-radius: 12px;
-    background: #3157d5;
+    background: var(--brand);
     color: white;
     font-weight: 750;
     margin-top: 10px;
@@ -171,20 +231,11 @@
 }
 
 @media(max-width:480px) {
-    .top-actions {
-        gap: 7px;
-    }
-
-    .top-action-btn {
-        padding: 10px 5px;
-        font-size: 11px;
-        border-radius: 10px;
-    }
-
     .guide-card {
         padding: 18px;
     }
-        }
+}
+
         .top {
             text-align: center;
             margin-bottom: 25px
@@ -936,31 +987,69 @@
     <button id="closeInstallNotice" type="button" aria-label="Dismiss">&times;</button>
         </div>
     <main class="page">
-        <div class="top-actions">
+        
+<div class="top-actions">
     <button
-        class="top-action-btn primary"
-        id="permanentInstallBtn"
+        class="more-menu-btn"
+        id="moreMenuBtn"
         type="button"
+        aria-label="More options"
+        aria-expanded="false"
+        aria-controls="moreMenu"
     >
-        ⬇ Install App
+        <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 6h16"/>
+            <path d="M4 12h16"/>
+            <path d="M4 18h16"/>
+        </svg>
     </button>
 
-    <button
-        class="top-action-btn"
-        id="offlineGuideBtn"
-        type="button"
-    >
-        📶 Offline Guide
-    </button>
+    <div class="more-menu" id="moreMenu">
 
-    <button
-        class="top-action-btn"
-        id="bugReportBtn"
-        type="button"
-    >
-        🐞 Report Bug
-    </button>
-        </div>
+        <button class="more-menu-item"
+            id="permanentInstallBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M5 17v4h14v-4"/>
+            </svg>
+            <span>Install App</span>
+        </button>
+
+        <div class="more-menu-divider"></div>
+
+        <button class="more-menu-item"
+            id="offlineGuideBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 5h16v14H4z"/>
+                <path d="M8 9h8M8 13h5"/>
+                <path d="m14 17 2 2 4-4"/>
+            </svg>
+            <span>Offline Guide</span>
+        </button>
+
+        <div class="more-menu-divider"></div>
+
+        <button class="more-menu-item"
+            id="bugReportBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 8a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0v-5a4 4 0 0 0-4-4z"/>
+                <path d="M9 8 7 5M15 8l2-3M8 12H4M16 12h4M8 16H4M16 16h4M12 4V2"/>
+            </svg>
+            <span>Report Bug</span>
+        </button>
+
+    </div>
+</div>
+
         <header class="top"><span class="eyebrow">✦ Simple · Private · Free</span>
             <h1>Photo Resizer by Sayed</h1>
             <p>Resize, crop and compress your photo — right in your browser.</p>
@@ -974,7 +1063,7 @@
     aria-labelledby="offlineGuideTitle"
 >
     <div class="guide-card">
-        <h2 id="offlineGuideTitle">📶 Use Photo Resizer Offline</h2>
+        <h2 id="offlineGuideTitle">Use Photo Resizer Offline</h2>
 
         <p>
             <b>Step 1:</b>
@@ -1029,7 +1118,7 @@
     aria-labelledby="bugReportTitle"
 >
     <div class="guide-card">
-        <h2 id="bugReportTitle">🐞 Report a Bug</h2>
+        <h2 id="bugReportTitle">Report a Bug</h2>
 
         <p>
             Found a problem? Let us know so we can improve
@@ -2433,5 +2522,48 @@
     }
 })();
     </script>
+    
+<script>
+(function () {
+    const menuBtn = document.getElementById('moreMenuBtn');
+    const menu = document.getElementById('moreMenu');
+
+    if (!menuBtn || !menu) return;
+
+    function closeMenu() {
+        menu.classList.remove('show');
+        menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    menuBtn.addEventListener('click', function (event) {
+        event.stopPropagation();
+
+        const isOpen = menu.classList.toggle('show');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    menu.addEventListener('click', function (event) {
+        if (event.target.closest('.more-menu-item')) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener('click', function (event) {
+        if (
+            !menu.contains(event.target) &&
+            !menuBtn.contains(event.target)
+        ) {
+            closeMenu();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeMenu();
+        }
+    });
+})();
+</script>
+
 </body>
 </html>
