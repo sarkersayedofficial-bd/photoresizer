@@ -1935,8 +1935,7 @@
     const isInstalled = () =>
         window.matchMedia('(display-mode: standalone)').matches ||
         window.navigator.standalone === true;
-
-    if (isInstalled || localStorage.getItem('photoResizerInstallNoticeShown_v2')) {
+if (isInstalled() || localStorage.getItem('photoResizerInstallNoticeShown_v2')) {
     return;
     }
 
