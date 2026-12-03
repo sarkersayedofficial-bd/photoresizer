@@ -1,4 +1,3 @@
-
 const CACHE_NAME = "photo-resizer-v2";
 
 const APP_SHELL = [
@@ -35,8 +34,44 @@ self.addEventListener("fetch", event => {
 
     const url = new URL(request.url);
 
+    // Cache MediaPipe files from trusted sources.
+    const isMediaPipeAsset =
+        (
+            url.hostname === "cdn.jsdelivr.net" &&
+            url.pathname.startsWith(
+                "/npm/@mediapipe/tasks-vision@0.10.14"
+            )
+        ) ||
+        (
+            url.hostname === "storage.googleapis.com" &&
+            url.pathname.startsWith(
+                "/mediapipe-models/face_detector/blaze_face_short_range/float16/1/"
+            )
+        );
+
+    if (isMediaPipeAsset) {
+        event.respondWith(
+            caches.open(CACHE_NAME).then(async cache => {
+                const cached = await cache.match(request);
+
+                if (cached) return cached;
+
+                const response = await fetch(request);
+
+                if (response.ok && response.type !== "opaque") {
+                    await cache.put(request, response.clone());
+                }
+
+                return response;
+            })
+        );
+        return;
+    }
+
+    // Only handle remaining requests from this website.
     if (url.origin !== self.location.origin) return;
 
+    // Network-first for pages.
     if (request.mode === "navigate") {
         event.respondWith(
             fetch(request)
@@ -60,6 +95,7 @@ self.addEventListener("fetch", event => {
         return;
     }
 
+    // Cache static files.
     const isStaticFile =
         /\.(css|js|png|jpg|jpeg|webp|svg|ico|woff2?|webmanifest)$/i
         .test(url.pathname);
@@ -78,8 +114,7 @@ self.addEventListener("fetch", event => {
                     );
                 }
                 return response;
-            })
+            });
         })
     );
 });
-                       
