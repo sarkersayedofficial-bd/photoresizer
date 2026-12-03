@@ -53,7 +53,138 @@
             margin: auto;
             padding: 34px 18px 22px
         }
+/* Permanent Top Actions */
+.top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
 
+.top-action-btn {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid #dbe4ff;
+    background: #fff;
+    color: #3157d5;
+    border-radius: 12px;
+    padding: 11px 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(25,42,83,.07);
+}
+
+.top-action-btn.primary {
+    background: linear-gradient(135deg,#3157d5,#213fa9);
+    color: #fff;
+    border: none;
+}
+
+.top-action-btn:disabled {
+    cursor: default;
+    opacity: .65;
+}
+
+/* Guide and Bug Report Modals */
+.guide-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15,23,42,.62);
+    padding: 18px;
+    align-items: center;
+    justify-content: center;
+}
+
+.guide-modal.show {
+    display: flex;
+}
+
+.guide-card {
+    width: 100%;
+    max-width: 460px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.guide-card h2 {
+    margin: 0 0 14px;
+    font-size: 21px;
+}
+
+.guide-card p {
+    color: #596579;
+    line-height: 1.65;
+    font-size: 14px;
+}
+
+.guide-card .field {
+    margin-bottom: 13px;
+}
+
+.guide-card textarea {
+    width: 100%;
+    min-height: 105px;
+    resize: vertical;
+    padding: 11px;
+    border: 1px solid #dce3ef;
+    border-radius: 10px;
+    font: inherit;
+}
+
+.guide-close {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 12px;
+    background: #3157d5;
+    color: white;
+    font-weight: 750;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.bug-success {
+    display: none;
+    padding: 13px;
+    margin-top: 12px;
+    background: #eaf8ef;
+    color: #176b38;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.bug-success.show {
+    display: block;
+}
+
+@media(max-width:480px) {
+    .top-actions {
+        gap: 7px;
+    }
+
+    .top-action-btn {
+        padding: 10px 5px;
+        font-size: 11px;
+        border-radius: 10px;
+    }
+
+    .guide-card {
+        padding: 18px;
+    }
+        }
         .top {
             text-align: center;
             margin-bottom: 25px
@@ -805,10 +936,198 @@
     <button id="closeInstallNotice" type="button" aria-label="Dismiss">&times;</button>
         </div>
     <main class="page">
+        <div class="top-actions">
+    <button
+        class="top-action-btn primary"
+        id="permanentInstallBtn"
+        type="button"
+    >
+        ⬇ Install App
+    </button>
+
+    <button
+        class="top-action-btn"
+        id="offlineGuideBtn"
+        type="button"
+    >
+        📶 Offline Guide
+    </button>
+
+    <button
+        class="top-action-btn"
+        id="bugReportBtn"
+        type="button"
+    >
+        🐞 Report Bug
+    </button>
+        </div>
         <header class="top"><span class="eyebrow">✦ Simple · Private · Free</span>
             <h1>Photo Resizer by Sayed</h1>
             <p>Resize, crop and compress your photo — right in your browser.</p>
         </header>
+        <!-- Offline Guide Modal -->
+<div
+    class="guide-modal"
+    id="offlineGuideModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="offlineGuideTitle"
+>
+    <div class="guide-card">
+        <h2 id="offlineGuideTitle">📶 Use Photo Resizer Offline</h2>
+
+        <p>
+            <b>Step 1:</b>
+            ইন্টারনেট চালু রেখে Photo Resizer ওয়েবসাইটটি খুলুন।
+        </p>
+
+        <p>
+            <b>Step 2:</b>
+            সাইট সম্পূর্ণ লোড হওয়া পর্যন্ত অপেক্ষা করুন।
+        </p>
+
+        <p>
+            <b>Step 3:</b>
+            Auto Adjust একবার সফলভাবে ব্যবহার করুন,
+            যাতে MediaPipe-এর প্রয়োজনীয় ফাইলগুলো ক্যাশ হওয়ার সুযোগ পায়।
+        </p>
+
+        <p>
+            <b>Step 4:</b>
+            Install App button দিয়ে অ্যাপটি Home Screen-এ যোগ করুন।
+        </p>
+
+        <p>
+            <b>Step 5:</b>
+            ইন্টারনেট বন্ধ করে অ্যাপটি খুলে পরীক্ষা করুন।
+        </p>
+
+        <p>
+            <b>Note:</b>
+            সাধারণ Resize, Signature Enhance এবং fallback Auto Adjust
+            অফলাইনে কাজ করতে পারে। MediaPipe face detection-এর জন্য
+            প্রয়োজনীয় সব ফাইল আগে ক্যাশ হতে হবে। Browser-এর cache
+            মুছে গেলে আবার ইন্টারনেট প্রয়োজন হতে পারে।
+        </p>
+
+        <button
+            class="guide-close"
+            type="button"
+            id="closeOfflineGuide"
+        >
+            Got it
+        </button>
+    </div>
+</div>
+
+<!-- Bug Report Modal -->
+<div
+    class="guide-modal"
+    id="bugReportModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bugReportTitle"
+>
+    <div class="guide-card">
+        <h2 id="bugReportTitle">🐞 Report a Bug</h2>
+
+        <p>
+            Found a problem? Let us know so we can improve
+            Photo Resizer.
+        </p>
+
+        <form
+            name="bug-report"
+            method="POST"
+            action="/"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            id="bugReportForm"
+        >
+            <input
+                type="hidden"
+                name="form-name"
+                value="bug-report"
+            >
+
+            <p hidden>
+                <label>
+                    Don't fill this out:
+                    <input name="bot-field">
+                </label>
+            </p>
+
+            <div class="field">
+                <label for="bugName">Your name (optional)</label>
+                <input
+                    id="bugName"
+                    name="name"
+                    type="text"
+                    placeholder="Your name"
+                >
+            </div>
+
+            <div class="field">
+                <label for="bugEmail">Email (optional)</label>
+                <input
+                    id="bugEmail"
+                    name="email"
+                    type="email"
+                    placeholder="Your email"
+                >
+            </div>
+
+            <div class="field">
+                <label for="bugDevice">Device / Browser</label>
+                <input
+                    id="bugDevice"
+                    name="device"
+                    type="text"
+                    placeholder="e.g. Android Chrome"
+                >
+            </div>
+
+            <div class="field">
+                <label for="bugDescription">
+                    Describe the problem *
+                </label>
+
+                <textarea
+                    id="bugDescription"
+                    name="description"
+                    required
+                    placeholder="Tell us what happened..."
+                ></textarea>
+            </div>
+
+            <button
+                class="guide-close"
+                type="submit"
+                id="submitBugReport"
+            >
+                Submit Bug Report
+            </button>
+
+            <div
+                class="bug-success"
+                id="bugSuccess"
+                role="status"
+                aria-live="polite"
+            >
+                ✓ Thank you! Your bug report has been submitted.
+            </div>
+        </form>
+
+        <button
+            class="guide-close"
+            type="button"
+            id="closeBugReport"
+            style="background:#eef2f8;color:#3157d5"
+        >
+            Close
+        </button>
+    </div>
+                    </div>
         <div class="tool-tabs" role="tablist" aria-label="Image type"><button type="button" class="tool-tab active" id="photoTab" role="tab" aria-selected="true">Photo</button><button type="button" class="tool-tab" id="signatureTab" role="tab" aria-selected="false">Signature</button></div>
         <div class="layout">
             <section class="panel">
@@ -1922,61 +2241,195 @@
     }
 })();
 </script>
-    <script>
 (function () {
     const notice = document.getElementById('installNotice');
-    const installBtn = document.getElementById('installAppBtn');
-    const closeBtn = document.getElementById('closeInstallNotice');
+    const noticeBtn = document.getElementById('installAppBtn');
+    const closeNoticeBtn = document.getElementById('closeInstallNotice');
 
-    if (!notice || !installBtn) return;
+    const permanentBtn = document.getElementById('permanentInstallBtn');
+
+    const guideBtn = document.getElementById('offlineGuideBtn');
+    const guideModal = document.getElementById('offlineGuideModal');
+    const guideClose = document.getElementById('closeOfflineGuide');
+
+    const bugBtn = document.getElementById('bugReportBtn');
+    const bugModal = document.getElementById('bugReportModal');
+    const bugClose = document.getElementById('closeBugReport');
+
+    const bugForm = document.getElementById('bugReportForm');
+    const bugSuccess = document.getElementById('bugSuccess');
+    const submitBugBtn = document.getElementById('submitBugReport');
 
     let installPrompt = null;
 
     const isInstalled = () =>
-        window.matchMedia('(display-mode: standalone)').matches ||
+        (window.matchMedia &&
+            window.matchMedia('(display-mode: standalone)').matches) ||
         window.navigator.standalone === true;
-if (isInstalled() || localStorage.getItem('photoResizerInstallNoticeShown_v2')) {
-    return;
-    }
 
-    function showNotice() {
-    if (localStorage.getItem('photoResizerInstallNoticeShown_v2')) return;
-    localStorage.setItem('photoResizerInstallNoticeShown_v2', 'yes');
-    notice.classList.add('show');
-    }
     function hideNotice() {
         notice.classList.remove('show');
     }
 
-    window.addEventListener('beforeinstallprompt', function (event) {
-        event.preventDefault();
-        installPrompt = event;
-        installBtn.textContent = 'Install';
-        showNotice();
-    });
+    function updateInstallButton() {
+        if (isInstalled()) {
+            permanentBtn.textContent = '✓ Installed';
+            permanentBtn.disabled = true;
+        }
+    }
 
-    // Show a gentle install reminder even before the browser prompt is ready.
-    setTimeout(showNotice, 1800);
+    function showNotice() {
+        if (
+            isInstalled() ||
+            localStorage.getItem('photoResizerInstallNoticeShown_v2')
+        ) {
+            return;
+        }
 
-    installBtn.addEventListener('click', async function () {
+        localStorage.setItem('photoResizerInstallNoticeShown_v2', 'yes');
+        notice.classList.add('show');
+    }
+
+    async function installApp() {
+        if (isInstalled()) {
+            alert('Photo Resizer is already installed!');
+            return;
+        }
+
         if (!installPrompt) {
             alert(
                 'To install Photo Resizer:\n\n' +
-                'Android: Open browser menu (⋮) and tap Install app or Add to Home screen.\n\n' +
+                'Android: Open browser menu (⋮) and choose Install app or Add to Home screen.\n\n' +
                 'iPhone: Tap Share and choose Add to Home Screen.'
             );
             return;
         }
 
-        installPrompt.prompt();
-        await installPrompt.userChoice;
-        installPrompt = null;
-        hideNotice();
+        try {
+            installPrompt.prompt();
+
+            await installPrompt.userChoice;
+
+            installPrompt = null;
+            hideNotice();
+            updateInstallButton();
+
+        } catch (error) {
+            console.warn('Install prompt failed:', error);
+
+            alert(
+                'Installation is not available right now. ' +
+                'Please use your browser menu to install the app.'
+            );
+        }
+    }
+
+    // Browser install prompt
+    window.addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault();
+
+        installPrompt = event;
+
+        showNotice();
     });
 
-    closeBtn.addEventListener('click', hideNotice);
+    // Permanent Install button
+    permanentBtn.addEventListener('click', installApp);
 
-    window.addEventListener('appinstalled', hideNotice);
+    // Install button inside temporary notice
+    noticeBtn.addEventListener('click', installApp);
+
+    closeNoticeBtn.addEventListener('click', hideNotice);
+
+    window.addEventListener('appinstalled', function () {
+        hideNotice();
+        updateInstallButton();
+    });
+
+    // Offline Guide
+    guideBtn.addEventListener('click', function () {
+        guideModal.classList.add('show');
+    });
+
+    guideClose.addEventListener('click', function () {
+        guideModal.classList.remove('show');
+    });
+
+    guideModal.addEventListener('click', function (event) {
+        if (event.target === guideModal) {
+            guideModal.classList.remove('show');
+        }
+    });
+
+    // Bug Report
+    bugBtn.addEventListener('click', function () {
+        bugModal.classList.add('show');
+    });
+
+    bugClose.addEventListener('click', function () {
+        bugModal.classList.remove('show');
+    });
+
+    bugModal.addEventListener('click', function (event) {
+        if (event.target === bugModal) {
+            bugModal.classList.remove('show');
+        }
+    });
+
+    // Submit report through Netlify Forms
+    bugForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        submitBugBtn.disabled = true;
+        submitBugBtn.textContent = 'Submitting...';
+
+        try {
+            const formData = new FormData(bugForm);
+
+            const response = await fetch('/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: new URLSearchParams(formData).toString()
+            });
+
+            if (!response.ok) {
+                throw new Error('Form submission failed');
+            }
+
+            bugForm.reset();
+
+            bugSuccess.classList.add('show');
+
+            submitBugBtn.textContent = 'Submitted';
+
+        } catch (error) {
+            console.error('Bug report error:', error);
+
+            alert(
+                'Sorry! Your report could not be submitted. ' +
+                'Please check your internet connection and try again.'
+            );
+
+            submitBugBtn.disabled = false;
+            submitBugBtn.textContent = 'Submit Bug Report';
+        }
+    });
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            guideModal.classList.remove('show');
+            bugModal.classList.remove('show');
+        }
+    });
+
+    updateInstallButton();
+
+    if (!isInstalled()) {
+        setTimeout(showNotice, 1800);
+    }
 })();
     </script>
 </body>
