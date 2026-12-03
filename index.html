@@ -595,10 +595,148 @@
 .devpop.dragging{transition:none;animation:none;opacity:.96;}
 @media (max-width:520px){.devpop{right:10px;bottom:10px;width:268px;}}
 @media print{.devpop,.dp-tab{display:none !important;}}
+
+/* Photo Resizer Loading Screen */
+#appSplash {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 20%, #e7edff 0, transparent 38%), linear-gradient(145deg, #f8faff, #e8eefb);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .45s ease, visibility .45s ease;
+}
+#appSplash.splash-hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.splash-card {
+    width: min(340px, 100%);
+    text-align: center;
+    padding: 30px 24px 26px;
+    background: rgba(255,255,255,.88);
+    border: 1px solid #e0e7f5;
+    border-radius: 26px;
+    box-shadow: 0 24px 70px rgba(35,57,115,.13);
+    backdrop-filter: blur(12px);
+}
+.splash-mark {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 19px;
+    border-radius: 24px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg,#4269ed,#213fa9);
+    box-shadow: 0 12px 28px rgba(49,87,213,.28);
+    position: relative;
+    overflow: hidden;
+}
+.splash-mark svg {
+    width: 49px;
+    height: 49px;
+    position: relative;
+    z-index: 1;
+}
+.splash-mark:after {
+    content: "";
+    position: absolute;
+    left: -35%;
+    right: -35%;
+    height: 3px;
+    top: 18%;
+    background: #b9f4ff;
+    box-shadow: 0 0 13px 4px #8deaff;
+    transform: rotate(-35deg);
+    animation: splashScan 2s ease-in-out infinite;
+}
+@keyframes splashScan {
+    0%,100% {top:15%;opacity:.35}
+    50% {top:82%;opacity:1}
+}
+.splash-card h2 {
+    font-size: 23px;
+    margin: 0;
+    color: #172033;
+    font-weight: 850;
+}
+.splash-card p {
+    font-size: 12px;
+    color: #71809a;
+    margin: 7px 0 22px;
+}
+.splash-loading {
+    height: 4px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e9eef9;
+}
+.splash-loading:after {
+    content: "";
+    display: block;
+    width: 38%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#3157d5,#6e8cff);
+    animation: splashLoad 1.35s ease-in-out infinite;
+}
+@keyframes splashLoad {
+    0% {transform:translateX(-110%)}
+    100% {transform:translateX(280%)}
+}
+.splash-caption {
+    font-size: 10px;
+    color: #98a2b5;
+    margin-top: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+@media(prefers-reduced-motion:reduce) {
+    #appSplash,.splash-mark:after,.splash-loading:after {
+        animation:none;
+        transition:none;
+    }
+    .splash-loading:after {width:100%}
+}
+
 </style>
+    
+    <meta name="theme-color" content="#3157d5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Photo Resizer">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="/photo-resizer-icon.svg">
+    <link rel="apple-touch-icon" href="/photo-resizer-icon.svg">
+
 </head>
 
 <body>
+    
+<div id="appSplash" role="status" aria-label="Loading Photo Resizer">
+  <div class="splash-card">
+    <div class="splash-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <rect x="9" y="13" width="46" height="38" rx="7" stroke="white" stroke-width="3"/>
+        <circle cx="25" cy="27" r="5" stroke="white" stroke-width="3"/>
+        <path d="M13 44l12-11 8 7 7-6 11 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M43 8h13M49.5 2v12" stroke="#B9F4FF" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h2>Photo Resizer</h2>
+    <p>Photo &amp; Signature · Fast · Private</p>
+    <div class="splash-loading"></div>
+    <div class="splash-caption">Preparing your workspace</div>
+  </div>
+</div>
+
     <main class="page">
         <header class="top"><span class="eyebrow">✦ Simple · Private · Free</span>
             <h1>Photo Resizer by Sayed</h1>
@@ -1674,6 +1812,48 @@
     });
   } else hit();
 })();</script><!--/SV-JS-->
-</body>
+    
+<script>
+(function(){
+    var splash = document.getElementById('appSplash');
 
+    if (splash) {
+        var started = Date.now();
+        var dismissed = false;
+
+        function hideSplash() {
+            if (dismissed) return;
+            dismissed = true;
+
+            var wait = Math.max(0, 1050 - (Date.now() - started));
+
+            setTimeout(function() {
+                splash.classList.add('splash-hide');
+
+                setTimeout(function() {
+                    splash.remove();
+                }, 500);
+            }, wait);
+        }
+
+        if (document.readyState === 'complete') {
+            hideSplash();
+        } else {
+            window.addEventListener('load', hideSplash, { once: true });
+        }
+
+        setTimeout(hideSplash, 5000);
+    }
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('/sw.js')
+                .catch(function(error) {
+                    console.warn('PWA registration failed:', error);
+                });
+        });
+    }
+})();
+</script>
+</body>
 </html>
