@@ -1936,14 +1936,13 @@
         window.matchMedia('(display-mode: standalone)').matches ||
         window.navigator.standalone === true;
 
-    if (isInstalled || localStorage.getItem('photoResizerInstallNoticeShown')) {
+    if (isInstalled || localStorage.getItem('photoResizerInstallNoticeShown_v2')) {
     return;
     }
 
     function showNotice() {
-    if (localStorage.getItem('photoResizerInstallNoticeShown')) return;
-
-    localStorage.setItem('photoResizerInstallNoticeShown', 'yes');
+    if (localStorage.getItem('photoResizerInstallNoticeShown_v2')) return;
+    localStorage.setItem('photoResizerInstallNoticeShown_v2', 'yes');
     notice.classList.add('show');
     }
     function hideNotice() {
