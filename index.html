@@ -1341,14 +1341,17 @@
                         <option value="image/png">PNG</option>
                     </select></div>
                 <div class="field"><label>Photo background</label>
-                    <div class="color-row"><input id="bgColor" type="color" value="#ffffff" aria-label="Background color"><select id="bgPreset">
-                            <option value="#ffffff">White</option>
-                            <option value="#f2f2f2">Light grey</option>
-                            <option value="#dcecff">Soft blue</option>
-                            <option value="#e5f3e8">Soft green</option>
-                            <option value="#000000">Black</option>
-                            <option value="custom">Custom color</option>
-                        </select></div>
+                    <div class="color-row">
+    <input id="bgColor" type="color" value="#ffffff" aria-label="Background color">
+    <select id="bgPreset">
+        <option value="#ffffff">White</option>
+        <option value="#f2f2f2">Light grey</option>
+        <option value="#dcecff">Soft blue</option>
+        <option value="#2563eb">Blue</option>
+        <option value="#e5f3e8">Soft green</option>
+        <option value="custom">Custom color</option>
+    </select>
+</div>
                 </div>
                 <label class="check hidden" id="enhanceField"><input type="checkbox" id="enhance" checked><span>Enhance signature (darker ink, clean white background)</span></label>
                 <p class="hint">Background color fills transparent areas and appears in the saved image. Check the crop before saving.</p>
