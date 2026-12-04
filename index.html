@@ -1641,7 +1641,7 @@
             async function getMediaPipeDetector() {
                 if (!mpDetectorPromise) {
                     mpDetectorPromise = (async () => {
-                        const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14');
+                        const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
                         const fileset = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
                         return await vision.FaceDetector.createFromOptions(fileset, {
                             baseOptions: {
