@@ -980,6 +980,97 @@
 @media(prefers-reduced-motion:reduce) {
     #installNotice {transition:none;}
     }
+    
+/* Offline Guide Tip Notification */
+#offlineGuideTip {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%) translateY(20px);
+    width: min(510px, calc(100% - 24px));
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 14px;
+    background: rgba(255,255,255,.98);
+    border: 1px solid #dce5ff;
+    border-radius: 17px;
+    box-shadow: 0 12px 38px rgba(30,55,120,.18);
+    z-index: 9991;
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s ease;
+}
+
+#offlineGuideTip.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.guide-tip-icon {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #eef3ff;
+    color: #3157d5;
+}
+
+.guide-tip-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.guide-tip-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.guide-tip-info strong {
+    display: block;
+    color: #172b62;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.guide-tip-info span {
+    display: block;
+    color: #68758e;
+    font-size: 11px;
+    line-height: 1.45;
+    margin-top: 3px;
+}
+
+#openGuideTip {
+    border: 0;
+    background: #3157d5;
+    color: white;
+    padding: 9px 11px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#closeGuideTip {
+    border: 0;
+    background: transparent;
+    color: #8490a5;
+    font-size: 19px;
+    cursor: pointer;
+    padding: 2px;
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #offlineGuideTip {
+        transition: none;
+    }
+}
+
 </style>
     
     <meta name="theme-color" content="#3157d5">
@@ -1019,6 +1110,28 @@
     <button id="installAppBtn" type="button">Install</button>
     <button id="closeInstallNotice" type="button" aria-label="Dismiss">&times;</button>
         </div>
+    
+<div id="offlineGuideTip" role="status" aria-live="polite">
+    <div class="guide-tip-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 3.5h9l5 5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/>
+            <path d="M14 3.5V9h5"/>
+            <path d="m8 15 2.2 2.2L16 11.5"/>
+        </svg>
+    </div>
+
+    <div class="guide-tip-info">
+        <strong>A Quick Tip</strong>
+        <span>Need help? Read the Offline Guide from the menu.</span>
+    </div>
+
+    <button id="openGuideTip" type="button">Read Guide</button>
+    <button id="closeGuideTip" type="button"
+        aria-label="Dismiss">&times;</button>
+</div>
+
     <main class="page">
         
 <div class="top-actions">
@@ -2419,6 +2532,9 @@
     const notice = document.getElementById('installNotice');
     const noticeBtn = document.getElementById('installAppBtn');
     const closeNoticeBtn = document.getElementById('closeInstallNotice');
+    const guideTip = document.getElementById('offlineGuideTip');
+    const openGuideTipBtn = document.getElementById('openGuideTip');
+    const closeGuideTipBtn = document.getElementById('closeGuideTip');
 
     const permanentBtn = document.getElementById('permanentInstallBtn');
 
@@ -2445,9 +2561,9 @@
             window.matchMedia('(display-mode: standalone)').matches) ||
         window.navigator.standalone === true;
 
-    function hideNotice() {
-        notice.classList.remove('show');
-    }
+   function hideNotice() {
+    notice.classList.remove('show');
+}
 
     function updateInstallButton() {
         if (isInstalled()) {
@@ -2523,6 +2639,13 @@
         hideNotice();
         updateInstallButton();
     });
+    // Offline Guide Tip Notification
+openGuideTipBtn.addEventListener('click', function () {
+    hideGuideTip();
+    guideModal.classList.add('show');
+});
+
+closeGuideTipBtn.addEventListener('click', hideGuideTip);
 
     // Offline Guide
     guideBtn.addEventListener('click', function () {
@@ -2624,6 +2747,7 @@
     if (!isInstalled()) {
         setTimeout(showNotice, 1800);
     }
+    setTimeout(showGuideTip, 2600);
 })();
     </script>
     
