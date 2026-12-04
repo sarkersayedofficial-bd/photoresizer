@@ -726,7 +726,7 @@
         }
     </style>
 <!--SV-CSS--><style>.sv-wrap{margin:18px 0 0;}
-.sv{display:none;align-items:center;gap:16px;background:var(--surface);border:1px solid rgba(218,225,238,.9);border-radius:19px;box-shadow:var(--shadow);padding:13px 20px;position:relative;overflow:hidden;font-family:inherit;}
+.sv{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid rgba(218,225,238,.9);border-radius:19px;box-shadow:var(--shadow);padding:13px 20px;position:relative;overflow:hidden;font-family:inherit;}
 .sv.on{display:flex;animation:svin .5s ease backwards;}
 @keyframes svin{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
 .sv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand);}
@@ -744,40 +744,73 @@
 /* mobile overflow fix: let grid/flex children shrink instead of forcing the page wider than the screen */
 @media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr);}.layout>*,.row>*,.field{min-width:0;}.tools{flex-wrap:wrap;}input,select{min-width:0;max-width:100%;}}</style><!--/SV-CSS-->
 <style>
-.devpop,.dp-tab{--accent:#7C9CFF;--on-accent:#0B1430;}
-.devpop{position:fixed;right:16px;bottom:16px;z-index:60;width:284px;max-width:calc(100vw - 24px);background:#14171C;color:#F2F3F5;border:1px solid #262B33;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden;font-family:'Inter',system-ui,sans-serif;animation:popin .5s .8s cubic-bezier(.2,.8,.2,1) backwards;touch-action:none;}
-.devpop::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
-@keyframes popin{from{opacity:0;transform:translateY(18px) scale(.96);}to{opacity:1;transform:none;}}
-.devpop[hidden]{display:none;}
-.dp-head{display:flex;align-items:center;gap:4px;padding:13px 8px 13px 8px;}
-.dp-grip{width:18px;height:28px;display:grid;place-items:center;color:#5d6674;cursor:grab;touch-action:none;flex:none;}
-.dp-grip:active{cursor:grabbing;}
-.dp-grip svg{width:12px;height:16px;fill:currentColor;}
-.dp-title{flex:1;min-width:0;margin-left:4px;}
-.dp-title b{display:flex;align-items:center;gap:6px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;white-space:nowrap;}
-.dp-title b svg{width:14px;height:14px;color:var(--accent);flex:none;}
-.dp-title span{display:block;font-size:11.5px;color:#8B94A3;margin-top:1px;}
-.dp-btn{width:28px;height:28px;border-radius:8px;border:none;background:none;color:#a7afbc;display:grid;place-items:center;transition:background .2s,color .2s;flex:none;}
-.dp-btn:hover{background:#262B33;color:#fff;}
-.dp-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
-.dp-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;}
-.devpop.open .dp-body{grid-template-rows:1fr;}
-.dp-body > div{overflow:hidden;min-height:0;}
-.dp-card{margin:0 10px 12px;padding:12px;border:1px solid #262B33;border-radius:12px;background:#1B1F26;display:flex;gap:12px;align-items:center;}
-.dp-card img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);flex:none;}
-.dp-card .n{font-weight:700;font-size:14px;line-height:1.25;}
-.dp-card .r{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-top:3px;}
-.dp-link{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 10px 12px;padding:10px;border-radius:10px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none !important;font-weight:800;font-size:13px;transition:filter .2s,transform .15s;}
-.dp-link:hover{filter:brightness(1.1);transform:translateY(-1px);}
-.dp-tab{position:fixed;right:0;bottom:24px;z-index:60;height:46px;width:40px;border:1px solid #262B33;border-right:none;border-radius:14px 0 0 14px;background:#14171C;color:var(--accent);display:grid;place-items:center;box-shadow:0 8px 26px rgba(0,0,0,.4);animation:tabin .35s ease backwards;transition:width .2s;}
-.dp-tab:hover{width:48px;}
-.dp-tab[hidden]{display:none;}
-.dp-tab svg{width:18px;height:18px;}
-@keyframes tabin{from{transform:translateX(100%);}to{transform:none;}}
-.devpop.dragging{transition:none;animation:none;opacity:.96;}
-@media (max-width:520px){.devpop{right:10px;bottom:10px;width:268px;}}
-@media print{.devpop,.dp-tab{display:none !important;}}
 
+/* About Developer modal */
+.about-developer-card {
+    position: relative;
+    text-align: center;
+    padding-top: 42px;
+}
+.about-developer-card .about-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #eef2f8;
+    color: #263247;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+.about-developer-photo {
+    display: block;
+    width: 120px !important;
+    height: 120px !important;
+    max-width: 120px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #dce6ff;
+}
+.about-developer-card h2 {
+    margin: 0 0 7px;
+}
+.about-developer-role {
+    margin: 0 0 18px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.about-developer-bio {
+    max-width: 560px;
+    margin: 24px auto;
+    text-align: left;
+    line-height: 1.7;
+    color: var(--ink);
+}
+
+.about-developer-bio h3 {
+    margin: 20px 0 7px;
+    font-size: 16px;
+}
+
+.about-developer-bio p {
+    margin: 0 0 12px;
+    font-size: 14px;
+}
+
+.about-developer-link {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 10px;
+    background: #3157d5;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-weight: 700;
+}
 /* Photo Resizer Loading Screen */
 #appSplash {
     position: fixed;
@@ -1037,6 +1070,19 @@
         <div class="more-menu-divider"></div>
 
         <button class="more-menu-item"
+            id="aboutDeveloperBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
+            </svg>
+            <span>About Developer</span>
+        </button>
+
+        <div class="more-menu-divider"></div>
+
+        <button class="more-menu-item"
             id="bugReportBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="1.8"
@@ -1217,6 +1263,65 @@
         </button>
     </div>
                     </div>
+<!-- About Developer Modal -->
+<div
+    class="guide-modal"
+    id="aboutDeveloperModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="aboutDeveloperTitle"
+>
+    <div class="guide-card about-developer-card">
+        <button
+            class="about-close"
+            type="button"
+            id="closeAboutDeveloper"
+            aria-label="Close"
+        >&times;</button>
+
+        <img class="about-developer-photo" src="data:image/jpeg;base64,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" alt="N M Abu Sayed Sarker" width="120" height="120">
+
+        <h2 id="aboutDeveloperTitle">N M Abu Sayed Sarker</h2>
+        <p class="about-developer-role">Hobby Developer</p>
+
+        <div class="about-developer-bio">
+            <p>
+                Hello! I'm Sayed, a student and hobby developer from Bangladesh
+                with a passion for technology, creativity, and building useful
+                digital tools.
+            </p>
+
+            <h3>Why I Built Photo Resizer</h3>
+            <p>
+                I created Photo Resizer to make image resizing simple and
+                accessible for everyone. Many people need photos with specific
+                dimensions and file sizes for online applications and documents,
+                but finding an easy-to-use tool can be difficult.
+            </p>
+            <p>
+                My goal was to build a clean, user-friendly tool that helps
+                people resize images and control file sizes without unnecessary
+                complications.
+            </p>
+
+            <h3>My Vision</h3>
+            <p>
+                I want to keep learning, improving this project, and creating
+                more practical digital tools that solve real-world problems.
+                Every project is a chance to turn an idea into something useful.
+            </p>
+            <p>Thank you for using Photo Resizer and supporting my work!</p>
+        </div>
+
+        <a
+            class="about-developer-link"
+            href="https://sarkersayed.pages.dev/"
+            target="_blank"
+            rel="noopener"
+        >Visit Portfolio</a>
+    </div>
+</div>
+
         <div class="tool-tabs" role="tablist" aria-label="Image type"><button type="button" class="tool-tab active" id="photoTab" role="tab" aria-selected="true">Photo</button><button type="button" class="tool-tab" id="signatureTab" role="tab" aria-selected="false">Signature</button></div>
         <div class="layout">
             <section class="panel">
@@ -2089,36 +2194,75 @@
             async function encodeOutput(limitBytes = Infinity) {
                 renderOutput();
                 const format = $('format').value;
-                if (format === 'image/png') return await new Promise(r => output.toBlob(r, format));
-                let low = .08,
-                    high = .94,
-                    best = null;
-                for (let i = 0; i < 9; i++) {
-                    const q = (low + high) / 2;
-                    let b = await new Promise(r => output.toBlob(r, format, q));
-                    if (!b) break;
-                    b = await setDpi(b);
-                    if (b.size <= limitBytes) {
-                        best = b;
-                        low = q;
-                    } else high = q;
+
+                if (format === 'image/png') {
+                    return await new Promise(resolve => output.toBlob(resolve, format));
                 }
+
+                let low = .05, high = .98, best = null;
+
+                // Find the highest JPEG quality that stays within the KB limit.
+                for (let i = 0; i < 14; i++) {
+                    const quality = (low + high) / 2;
+                    let blob = await new Promise(resolve =>
+                        output.toBlob(resolve, format, quality)
+                    );
+
+                    if (!blob) break;
+
+                    blob = await setDpi(blob);
+
+                    if (blob.size <= limitBytes) {
+                        best = blob;
+                        low = quality;
+                    } else {
+                        high = quality;
+                    }
+                }
+
+                // If even minimum quality exceeds the limit, return it
+                // so the preview can explain why downloading is unavailable.
                 if (!best) {
-                    let b = await new Promise(r => output.toBlob(r, format, .08));
-                    best = await setDpi(b);
+                    const blob = await new Promise(resolve =>
+                        output.toBlob(resolve, format, .05)
+                    );
+                    if (!blob) return null;
+                    best = await setDpi(blob);
                 }
+
                 return best;
             }
+
             async function makePreview() {
                 if (!img) return;
+
                 const limit = Math.max(1, Number($('maxKb').value) || 100) * 1024;
                 const format = $('format').value;
+
                 outputBlob = await encodeOutput(limit);
                 if (!outputBlob) return;
-                $('download').disabled = false;
+
+                const tooLarge = outputBlob.size > limit;
                 const kb = (outputBlob.size / 1024).toFixed(1);
+                const maxKb = (limit / 1024).toFixed(0);
                 const dpiText = format === 'image/jpeg' ? '300 DPI' : 'Not embedded (PNG)';
-                $('status').textContent = `Image size: ${W()} × ${H()} px  |  File size: ${kb} KB  |  DPI: ${dpiText}  |  Max size: ${(limit/1024).toFixed(0)} KB${outputBlob.size>limit?' · Cannot reach limit at current dimensions':''}`;
+
+                $('download').disabled = tooLarge;
+
+                if (tooLarge && format === 'image/png') {
+                    $('status').textContent =
+                        `PNG file is ${kb} KB, above your ${maxKb} KB limit. PNG quality cannot be reduced here. Choose JPG or reduce image dimensions.`;
+                    return;
+                }
+
+                if (tooLarge) {
+                    $('status').textContent =
+                        `File is ${kb} KB, above your ${maxKb} KB limit. Try smaller dimensions. Download is disabled.`;
+                    return;
+                }
+
+                $('status').textContent =
+                    `Image size: ${W()} × ${H()} px  |  File size: ${kb} KB  |  DPI: ${dpiText}  |  Max size: ${maxKb} KB`;
             }
             $('showResult').onclick = async () => {
                 if (!img) return;
@@ -2164,69 +2308,6 @@
             });
         })();
     </script>
-<aside class="devpop" id="devpop" role="complementary" aria-label="Developer credit">
-  <div class="dp-head" id="dpHead">
-    <span class="dp-grip" id="dpGrip" aria-hidden="true" title="Drag"><svg viewBox="0 0 12 16"><circle cx="3" cy="3" r="1.4"/><circle cx="9" cy="3" r="1.4"/><circle cx="3" cy="8" r="1.4"/><circle cx="9" cy="8" r="1.4"/><circle cx="3" cy="13" r="1.4"/><circle cx="9" cy="13" r="1.4"/></svg></span>
-    <div class="dp-title"><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.3 6.2L21 10l-5.2 3.9L17.5 21 12 17.2 6.5 21l1.7-7.1L3 10l6.7-1.8z"/></svg>Developed by</b><span>Sayed Sarker</span></div>
-    <button class="dp-btn" id="dpDock" type="button" aria-label="Move to side" title="Move to side"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg></button>
-    <button class="dp-btn" id="dpExp" type="button" aria-label="Show more" aria-expanded="false" title="About the developer"><svg viewBox="0 0 24 24"><path id="dpExpIcon" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-    <button class="dp-btn" id="dpClose" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <div class="dp-body"><div>
-    <div class="dp-card"><img src="data:image/jpeg;base64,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" alt="Sayed Sarker" width="54" height="54"><div><div class="n">N M Abu Sayed Sarker</div><div class="r">Hobby Developer</div></div></div>
-    <a class="dp-link" href="https://sarkersayed.pages.dev/" target="_blank" rel="noopener">About me &rarr;</a>
-  </div></div>
-</aside>
-<button class="dp-tab" id="dpTab" type="button" aria-label="Developed by Sayed Sarker" title="Developed by Sayed Sarker" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.3 6.2L21 10l-5.2 3.9L17.5 21 12 17.2 6.5 21l1.7-7.1L3 10l6.7-1.8z"/></svg></button>
-<script>
-(function(){
-  var pop = document.getElementById('devpop'), tab = document.getElementById('dpTab');
-  if(!pop || !tab) return;
-  var KEY = 'dev-pop-state';
-  function get(){ try{ return sessionStorage.getItem(KEY) || ''; }catch(e){ return ''; } }
-  function set(v){ try{ sessionStorage.setItem(KEY, v); }catch(e){} }
-  var exp = document.getElementById('dpExp'), icon = document.getElementById('dpExpIcon');
-  var OPEN = 'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7', SHUT = 'M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7';
-  function setOpen(o){
-    pop.classList.toggle('open', o); exp.setAttribute('aria-expanded', o ? 'true' : 'false');
-    exp.setAttribute('aria-label', o ? 'Show less' : 'Show more'); icon.setAttribute('d', o ? SHUT : OPEN);
-  }
-  function show(){ pop.hidden = false; tab.hidden = true; }
-  function dock(){ pop.hidden = true; tab.hidden = false; set('docked'); }
-  function close(){ pop.hidden = true; tab.hidden = true; set('closed'); }
-  exp.addEventListener('click', function(){ setOpen(!pop.classList.contains('open')); });
-  document.getElementById('dpDock').addEventListener('click', dock);
-  document.getElementById('dpClose').addEventListener('click', close);
-  tab.addEventListener('click', function(){ show(); set(''); setOpen(true); pop.style.left = pop.style.top = ''; pop.style.right = ''; pop.style.bottom = ''; });
-  document.getElementById('dpHead').addEventListener('dblclick', function(e){ if(!e.target.closest('button')) setOpen(!pop.classList.contains('open')); });
-  var s = get();
-  if(s === 'closed'){ pop.hidden = true; }
-  else if(s === 'docked'){ pop.hidden = true; tab.hidden = false; }
-
-  // drag by the grip
-  var grip = document.getElementById('dpGrip'), drag = null;
-  grip.addEventListener('pointerdown', function(e){
-    var r = pop.getBoundingClientRect();
-    drag = {dx: e.clientX - r.left, dy: e.clientY - r.top};
-    pop.style.left = r.left + 'px'; pop.style.top = r.top + 'px'; pop.style.right = 'auto'; pop.style.bottom = 'auto';
-    pop.classList.add('dragging'); grip.setPointerCapture(e.pointerId); e.preventDefault();
-  });
-  grip.addEventListener('pointermove', function(e){
-    if(!drag) return;
-    var w = pop.offsetWidth, h = pop.offsetHeight;
-    pop.style.left = Math.max(6, Math.min(window.innerWidth - w - 6, e.clientX - drag.dx)) + 'px';
-    pop.style.top = Math.max(6, Math.min(window.innerHeight - h - 6, e.clientY - drag.dy)) + 'px';
-  });
-  function end(){ drag = null; pop.classList.remove('dragging'); }
-  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
-  window.addEventListener('resize', function(){
-    if(!pop.style.left) return;
-    var r = pop.getBoundingClientRect();
-    pop.style.left = Math.max(6, Math.min(window.innerWidth - r.width - 6, r.left)) + 'px';
-    pop.style.top = Math.max(6, Math.min(window.innerHeight - r.height - 6, r.top)) + 'px';
-  });
-})();
-</script>
 <!--SV-JS--><script>(function(){
   var API='https://sayed-visits.sarkersayed-official.workers.dev', SITE='photo-resizer';
   var el=document.getElementById('sv');
@@ -2342,6 +2423,10 @@
     const guideModal = document.getElementById('offlineGuideModal');
     const guideClose = document.getElementById('closeOfflineGuide');
 
+    const aboutBtn = document.getElementById('aboutDeveloperBtn');
+    const aboutModal = document.getElementById('aboutDeveloperModal');
+    const aboutClose = document.getElementById('closeAboutDeveloper');
+
     const bugBtn = document.getElementById('bugReportBtn');
     const bugModal = document.getElementById('bugReportModal');
     const bugClose = document.getElementById('closeBugReport');
@@ -2451,6 +2536,21 @@
         }
     });
 
+    // About Developer
+    aboutBtn.addEventListener('click', function () {
+        aboutModal.classList.add('show');
+    });
+
+    aboutClose.addEventListener('click', function () {
+        aboutModal.classList.remove('show');
+    });
+
+    aboutModal.addEventListener('click', function (event) {
+        if (event.target === aboutModal) {
+            aboutModal.classList.remove('show');
+        }
+    });
+
     // Bug Report
     bugBtn.addEventListener('click', function () {
         bugModal.classList.add('show');
@@ -2512,6 +2612,7 @@
         if (event.key === 'Escape') {
             guideModal.classList.remove('show');
             bugModal.classList.remove('show');
+            aboutModal.classList.remove('show');
         }
     });
 
