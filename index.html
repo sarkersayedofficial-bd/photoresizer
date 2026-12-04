@@ -1007,6 +1007,11 @@
     visibility: visible;
     transform: translateX(-50%) translateY(0);
 }
+    #installNotice.show + #offlineGuideTip {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
 
 .guide-tip-icon {
     width: 38px;
