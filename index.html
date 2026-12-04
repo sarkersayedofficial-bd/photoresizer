@@ -2561,8 +2561,26 @@
             window.matchMedia('(display-mode: standalone)').matches) ||
         window.navigator.standalone === true;
 
-   function hideNotice() {
+  function hideNotice() {
     notice.classList.remove('show');
+    setTimeout(showGuideTip, 400);
+}
+
+function showGuideTip() {
+    if (
+        !guideTip ||
+        localStorage.getItem('photoResizerOfflineGuideTipShown_v1') ||
+        notice.classList.contains('show')
+    ) {
+        return;
+    }
+
+    localStorage.setItem('photoResizerOfflineGuideTipShown_v1', 'yes');
+    guideTip.classList.add('show');
+}
+
+function hideGuideTip() {
+    guideTip.classList.remove('show');
 }
 
     function updateInstallButton() {
