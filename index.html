@@ -1176,6 +1176,104 @@
         transition: none;
     }
 }
+    
+/* ===== GLASSMORPHISM FIX V2 ===== */
+
+/* Rich background behind transparent glass */
+body {
+    background:
+        radial-gradient(ellipse at 8% 8%, rgba(120, 160, 255, .28), transparent 38%),
+        radial-gradient(ellipse at 92% 25%, rgba(170, 130, 255, .20), transparent 35%),
+        radial-gradient(ellipse at 50% 95%, rgba(100, 200, 220, .16), transparent 40%),
+        linear-gradient(145deg, #edf3ff, #e8edfa 55%, #f3f0ff);
+    background-attachment: fixed;
+}
+
+/* Main glass cards */
+.panel,
+.sv,
+.guide-card,
+.about-developer-card {
+    background: rgba(255, 255, 255, .48) !important;
+    border: 1px solid rgba(255, 255, 255, .78) !important;
+    box-shadow:
+        0 12px 40px rgba(35, 65, 130, .10),
+        inset 0 1px 0 rgba(255, 255, 255, .85) !important;
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+/* Inner glass surfaces */
+.editor,
+.stage-wrap,
+.result {
+    background: rgba(255, 255, 255, .32) !important;
+    background-image: none !important;
+    border: 1px solid rgba(255, 255, 255, .72) !important;
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+}
+
+/* Upload area */
+.upload {
+    background: rgba(255, 255, 255, .36) !important;
+    border: 1.5px dashed rgba(49, 87, 213, .38) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Inputs */
+.field input,
+.field select,
+.guide-card textarea {
+    background: rgba(255, 255, 255, .42) !important;
+    border: 1px solid rgba(255, 255, 255, .85) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Menu and menu items */
+.more-menu {
+    background: rgba(255, 255, 255, .52) !important;
+    backdrop-filter: blur(25px) saturate(170%);
+    -webkit-backdrop-filter: blur(25px) saturate(170%);
+}
+
+.more-menu-item {
+    background: transparent !important;
+}
+
+.more-menu-item:hover {
+    background: rgba(49, 87, 213, .10) !important;
+}
+
+.more-menu-btn {
+    background: rgba(255, 255, 255, .42) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+/* Tabs and secondary controls */
+.tool-tab,
+.mode-btn,
+.btn-lite {
+    background: rgba(255, 255, 255, .42) !important;
+    border-color: rgba(255, 255, 255, .8) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Small elements */
+.pill {
+    background: rgba(49, 87, 213, .12) !important;
+}
+
+@media (max-width: 760px) {
+    body {
+        background-attachment: scroll;
+    }
+}
+
 </style>
     
     <meta name="theme-color" content="#3157d5">
