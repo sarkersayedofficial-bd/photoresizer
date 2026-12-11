@@ -731,8 +731,27 @@
 @keyframes svin{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
 .sv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand);}
 .sv-h{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
-.sv-h i{width:7px;height:7px;border-radius:50%;background:var(--brand);animation:svp 2.4s ease-out infinite;}
-@keyframes svp{0%{box-shadow:0 0 0 0 rgba(49,87,213,.45);}70%,100%{box-shadow:0 0 0 7px rgba(49,87,213,0);}}
+.sv-h i{
+    position:relative;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--brand);
+}
+
+.sv-h i::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    border:1px solid rgba(49,87,213,.45);
+    border-radius:50%;
+    animation:svp 2.4s ease-out infinite;
+}
+
+@keyframes svp{
+    0%{transform:scale(1);opacity:.8;}
+    100%{transform:scale(2.5);opacity:0;}
+}
 .sv-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;min-width:0;}
 .sv-c{text-align:center;padding:2px 4px;border-left:1px solid var(--line);min-width:0;}
 .sv-c:first-child{border-left:none;}
@@ -740,7 +759,10 @@
 .sv-t b{color:var(--brand);}
 .sv-c span{display:block;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
 @media (max-width:600px){.sv{flex-direction:column;align-items:stretch;gap:9px;padding:12px 8px 12px 14px;border-radius:16px;}.sv-h{justify-content:center;}.sv-c b{font-size:17px;}.sv-c span{font-size:9px;letter-spacing:.02em;}}
-@media (prefers-reduced-motion:reduce){.sv-h i{animation:none;}.sv.on{animation:none;}}
+@media (prefers-reduced-motion:reduce){
+    .sv-h i::after{animation:none;}
+    .sv.on{animation:none;}
+}
 /* mobile overflow fix: let grid/flex children shrink instead of forcing the page wider than the screen */
 @media (max-width:760px){.layout{grid-template-columns:minmax(0,1fr);}.layout>*,.row>*,.field{min-width:0;}.tools{flex-wrap:wrap;}input,select{min-width:0;max-width:100%;}}</style><!--/SV-CSS-->
 <style>
@@ -863,15 +885,22 @@
     left: -35%;
     right: -35%;
     height: 3px;
-    top: 18%;
+    top: 15%;
     background: #b9f4ff;
     box-shadow: 0 0 13px 4px #8deaff;
-    transform: rotate(-35deg);
+    transform: translateY(0) rotate(-35deg);
     animation: splashScan 2s ease-in-out infinite;
 }
+
 @keyframes splashScan {
-    0%,100% {top:15%;opacity:.35}
-    50% {top:82%;opacity:1}
+    0%,100% {
+        transform: translateY(0) rotate(-35deg);
+        opacity: .35;
+    }
+    50% {
+        transform: translateY(55px) rotate(-35deg);
+        opacity: 1;
+    }
 }
 .splash-card h2 {
     font-size: 23px;
@@ -1866,7 +1895,7 @@ body {
                         <option value="image/jpeg">JPG (DPI / KB control)</option>
                         <option value="image/png">PNG</option>
                     </select></div>
-                <div class="field"><label>Photo background</label>
+                <div class="field"><label for="bgPreset">Photo background</label>
                     <div class="color-row">
     <input id="bgColor" type="color" value="#ffffff" aria-label="Background color">
     <select id="bgPreset">
